@@ -1,6 +1,6 @@
 import { Temporal } from "temporal-polyfill"
 import { SLOT_MINUTES } from "../constants/calendar"
-import type { IsoInstant, LocalDateTime } from "../types/types";
+import type { LocalDateTime } from "../types/types";
 
 // rounds local date time to slot increments; 
 // i.e. if increment is 15 minutes, 9:23 becomes 9:30
