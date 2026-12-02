@@ -11,3 +11,5 @@ export const ACTIVITY_DRAG_TYPE = 'activity';
 // form intent handled by newTripPageAction
 export const MOVE_ACTIVITY_INTENT = 'moveActivity';
 
+export const TIME_ZONE = 'UTC'
+
