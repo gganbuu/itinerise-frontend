@@ -160,7 +160,7 @@ const TripPage = () => {
 
         {isDeleteActivityModalOpen && (<DeleteActivityModal activity={activityToDelete} onClose={closeActivityModal}/>)}
 
-        {isEditActivityModalOpen && (<EditActivityModal activity={activityToEdit} onClose={closeActivityModal}/>)}
+        {isEditActivityModalOpen && (<EditActivityModal tripStart={trip.startDate} tripEnd={trip.endDate} activity={activityToEdit} onClose={closeActivityModal}/>)}
 
         <FooterBar/>
       </div>
