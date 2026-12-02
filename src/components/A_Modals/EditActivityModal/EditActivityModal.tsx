@@ -45,8 +45,8 @@ const EditActivityModal = ({activity, tripStart, tripEnd, onClose}: EditActivity
                         </div>
                         <div className={styles.twoColumn}>
                             <label className={styles.modalLabel} htmlFor="activityDuration">Duration (hr)
-                                <NumberInput id="activityDuration" name="durationHours" placeholder="1hr" step='0.25' onChange={onDurationChange} value={durationMinState / 60}/>
-                            </label>
+                                <NumberInput id="activityDuration" name="duration" placeholder="1hr" step='0.25' onChange={onDurationChange} value={durationMinState / 60}/>
+                            </label>    
                             <label className={styles.modalLabel} htmlFor="activityCost">Cost
                                 <NumberInput id="activityCost" name="cost" placeholder="$ 100" step='0.01' defaultValue={activity?.cost ?? ""}/>
                             </label>
@@ -76,6 +76,7 @@ const EditActivityModal = ({activity, tripStart, tripEnd, onClose}: EditActivity
                         </div>
 
                         {/* canonical values for the action: API expects minutes + a UTC instant */}
+                        <input type="hidden" name="activityId" value={activity?.id} />  
                         <input type="hidden" name="durationMinutes" value={durationMinState} />
                         <input type="hidden" name="startTime" value={startTimeState ? localToInstant(startTimeState) : ""} />
 
