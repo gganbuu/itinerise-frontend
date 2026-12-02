@@ -1,0 +1,75 @@
+.newTripModal {
+    position: fixed;
+    inset: 0;            /* replaces top/left/width/height */
+    z-index: 4;
+    overflow-y: auto;    /* lets a tall modal scroll inside the overlay */
+    background-color: rgba(0,0,0,0.4);
+}
+
+.newTripModal header, .newTripModal main, .newTripModal footer {
+    padding: 2rem;
+}
+
+
+.newTripContainer {
+    margin: 5% auto;
+    border-radius: 10px;
+    background-color: var(--bg-color);
+    width: 500px;
+}
+
+.newTripTitleAndButton {
+    display: flex;
+    justify-content: space-between;
+}
+
+.newTripSubtitle {
+    font-weight: 500;
+
+}
+
+.newTripTitleAndButton button {
+    cursor: pointer;
+    border: none;
+    background-color: var(--blue-200);
+    width: 35px;
+    height: 35px;
+    border-radius: 50px;
+}
+
+
+
+.newTripMain {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+} 
+
+.modalLabel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+}
+
+.twoColumn {
+    gap: 1rem;
+    display: flex;
+    flex-direction: row;
+}
+
+.twoColumn > * {
+    flex: 1;
+    min-width: 0;
+}
+
+.newTripModal footer {
+    display: flex;
+    justify-content: space-between;
+
+}
+
+.actionButtons {
+    display: flex;
+    gap: 1rem;
+}
