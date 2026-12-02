@@ -1,6 +1,8 @@
 /* ISO instant from the API, always UTC, e.g. "2026-10-08T09:00:00.000Z*/
 export type IsoInstant = string;
 
+export type LocalDateTime = string;
+
 export interface Activity {
     id: number;
     tripId: number;
