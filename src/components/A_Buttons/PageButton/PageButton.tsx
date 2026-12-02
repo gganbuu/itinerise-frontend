@@ -1,5 +1,5 @@
 import styles from './PageButton.module.css'
-import type { MouseEventHandler, ButtonHTMLAttributes, ComponentProps } from 'react'
+import type { ButtonHTMLAttributes, ComponentProps } from 'react'
 
 interface PageButtonProps extends Omit<ComponentProps<"button">, "type"> {
   name: string;
