@@ -20,6 +20,10 @@ export async function newTripPageAction({request, params}: ActionFunctionArgs): 
         case "deleteActivityAction": {
             return await deleteActivityAction(formData, tripId)
         }
+        case "editActivityAction": {
+            return await editActivityAction(formData, tripId)
+        }
+
         default: 
             throw new Response(`Unknown intent: ${intent}`, { status: 400})
 
@@ -60,7 +64,7 @@ async function moveActivityAction(formData: FormData, tripId: string): Promise<A
 }
 
 async function deleteActivityAction(formData: FormData, tripId: string): Promise<ActionErrors | Response> {
-    const activityId = formData.get("id")
+    const activityId = formData.get("activityId")
     const res = await fetch(`/api/trip/${tripId}/deleteactivity/${activityId}`, {
         method: `DELETE`
     })  
@@ -68,4 +72,19 @@ async function deleteActivityAction(formData: FormData, tripId: string): Promise
     if (!res.ok) return { errors: [{ message: 'Could not delete activity'}]}
 
     return redirect(`/trip/${tripId}`);
+}
+
+async function editActivityAction(formData: FormData, tripId: string): Promise<ActionErrors | Response> {
+    const activityId = formData.get("activityId")
+    const editActivityDetails = Object.fromEntries(formData)
+    console.log(editActivityDetails)
+    const res = await fetch(`/api/trip/${tripId}/editactivity/${activityId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json'},
+        body: JSON.stringify(editActivityDetails),
+        credentials: 'include',
+    })
+
+    if (!res.ok) return { errors: [{ message: 'Could not edit activity'}]}
+    return redirect(`/trip/${tripId}`)
 }
