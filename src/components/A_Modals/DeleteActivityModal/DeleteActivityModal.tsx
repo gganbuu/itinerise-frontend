@@ -19,7 +19,7 @@ const DeleteActivityModal = ({activity, onClose}: DeleteActivityModalProps) => {
               <div className={styles.deleteActivityTitleAndButton}>
                   <h2>Delete "{activity?.name}"?</h2>
                   <button type="button" onClick={onClose}>x</button>
-                  <input type="hidden" name="id" value={activity?.id}/>
+                  <input type="hidden" name="activityId" value={activity?.id}/>
               </div>
           </header>
           <hr />
