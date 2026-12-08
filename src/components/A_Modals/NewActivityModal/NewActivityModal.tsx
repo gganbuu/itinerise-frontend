@@ -22,7 +22,7 @@ const NewActivityModal = ({onClose}: NewActivityModalProps) => {
                         <h2>New Activity</h2>
                         <button type="button" onClick={onClose}>x</button>
                     </div>
-                    {actionData?.errors.map(err => <p key={err.message}>{err.message}</p>)}
+                    {actionData?.errors.map(err => <p key={err.message} className='error'>{err.message}</p>)}
                 </header>
                 <hr />
                 <main className={styles.newTripMain}> 
