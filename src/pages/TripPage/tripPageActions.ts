@@ -73,9 +73,9 @@ async function deleteActivityAction(formData: FormData, tripId: string): Promise
         method: `DELETE`
     })
 
-    console.log(res)
-
-    if (!res.ok) return { errors: [{ message: 'Could not delete activity'}]}
+    if (!res.ok) {
+        return parseAPIErrors(res)
+    }
 
     return redirect(`/trip/${tripId}`);
 }
@@ -91,6 +91,9 @@ async function editActivityAction(formData: FormData, tripId: string): Promise<A
         credentials: 'include',
     })
 
-    if (!res.ok) return { errors: [{ message: 'Could not edit activity'}]}
+    if (!res.ok) {
+        return parseAPIErrors(res)
+    }
+    
     return redirect(`/trip/${tripId}`)
 }
