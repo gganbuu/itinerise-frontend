@@ -19,11 +19,12 @@ const DeleteActivityModal = ({activity, onClose}: DeleteActivityModalProps) => {
               <div className={styles.deleteActivityTitleAndButton}>
                   <h2>Delete "{activity?.name}"?</h2>
                   <button type="button" onClick={onClose}>x</button>
-                  <input type="hidden" name="id" value={activity?.id}/>
+                  <input type="hidden" name="activityId" value={activity?.id}/>
               </div>
+              {actionData?.errors.map(err => <p key={err.message} className='error'>{err.message}</p>)}
           </header>
           <hr />
-          {actionData?.errors.map(err => <p key={err.message}>{err.message}</p>)}  
+
           <footer>
               <SecondaryButton name="Cancel" onClick={onClose} />
               <PageButton type="submit"

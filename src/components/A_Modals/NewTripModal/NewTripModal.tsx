@@ -31,7 +31,7 @@ const NewTripModal = ({onClose}: NewTripModalProps) => {
                         <h2>Plan a new trip</h2>
                         <button onClick={onClose} type="button">x</button>
                     </div>
-                    {actionData?.errors.map(err => <p key={err.message}>{err.message}</p>)}
+                    {actionData?.errors.map(err => <p key={err.message} className='error'>{err.message}</p>)}
                 </header>
                 <hr />
                 <main className={styles.newTripMain}> 

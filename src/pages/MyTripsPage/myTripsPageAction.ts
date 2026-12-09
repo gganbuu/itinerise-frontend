@@ -3,6 +3,7 @@ import type { ActionFunctionArgs } from "react-router";
 import type { ActionErrors } from "../../types/types";
 import { Temporal } from "temporal-polyfill";
 import { parsePlainDate } from "../../utils/parsePlainDate";
+import { parseAPIErrors } from "../../utils/parseAPIErrors";
 
 export async function myTripsPageAction({request}: ActionFunctionArgs): Promise<ActionErrors | Response> {
     
@@ -75,7 +76,9 @@ export async function newTripAction(formData: FormData): Promise<ActionErrors | 
         credentials: 'include'
     })
 
-    if (!res.ok) return { errors: [{message: 'Something went wrong, please try again'}] }
+    if (!res.ok) {
+        return parseAPIErrors(res)
+    }
     
     return redirect('/')
 }

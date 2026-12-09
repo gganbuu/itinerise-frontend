@@ -1,6 +1,6 @@
 import type { Activity, IsoInstant } from '../../../types/types'
 import styles from './EditActivityModal.module.css'
-import { Form } from 'react-router'
+import { Form, useActionData } from 'react-router'
 import TextInput from '../../A_Inputs/TextInput/TextInput'
 import CategoryDropdown from '../../A_Inputs/CategoryDropdown/CategoryDropDown'
 import NumberInput from '../../A_Inputs/NumberInput/NumberInput'
@@ -10,6 +10,7 @@ import PageButton from '../../A_Buttons/PageButton/PageButton'
 import DateTimeInput from '../../A_Inputs/DateTimeInput/DateTimeInput'
 import { localToInstant } from '../../../utils/localToInstant'
 import { useActivityTiming } from '../../../hooks/useActivityTiming'
+import type { myTripsPageAction } from '../../../pages/MyTripsPage/myTripsPageAction'
 interface EditActivityProps {
     activity: Activity | undefined,
     tripStart: IsoInstant,
@@ -18,6 +19,7 @@ interface EditActivityProps {
 }
 
 const EditActivityModal = ({activity, tripStart, tripEnd, onClose}: EditActivityProps) => {
+    const actionData = useActionData<typeof myTripsPageAction>()
     const { startTimeState, durationMinState, end, bounds: { tripMin, tripMax, endMax },
         onStartChange, onDurationChange, onEndChange } = useActivityTiming(activity, tripStart, tripEnd)
     
@@ -29,6 +31,7 @@ const EditActivityModal = ({activity, tripStart, tripEnd, onClose}: EditActivity
                             <h2>Edit Activity</h2>
                             <button type="button" onClick={onClose}>x</button>
                         </div>
+                        {actionData?.errors.map(err => <p key={err.message} className='error'>{err.message}</p>)}
                     </header>
                     <hr />
                     <main className={styles.newTripMain}> 
