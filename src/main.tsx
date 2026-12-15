@@ -10,6 +10,8 @@ import '@fontsource-variable/nunito/wght.css';
 
 import MyTripsPage from './pages/MyTripsPage/MyTripsPage';
 import TripPage from './pages/TripPage/TripPage';
+import SignInPage from './pages/SignInPage/SignInPage';
+import SignUpPage from './pages/SignUpPage/SignUpPage';
 import myTripsLoader from './pages/MyTripsPage/myTripsLoader'
 
 import { tripLoader } from './pages/TripPage/tripLoader';
@@ -28,6 +30,14 @@ const router = createBrowserRouter([
     Component: TripPage,
     loader: tripLoader,
     action: newTripPageAction
+  },
+  {
+    path: "/signin",
+    Component: SignInPage,
+  },
+  {
+    path: "/signup",
+    Component: SignUpPage,
   },
 ]);
 
