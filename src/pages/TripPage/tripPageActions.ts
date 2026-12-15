@@ -2,6 +2,7 @@ import type { ActionFunctionArgs} from "react-router"
 import type { ActionErrors } from "../../types/types"
 import { redirect } from "react-router"
 import { MOVE_ACTIVITY_INTENT } from "../../constants/calendar"
+import { parseAPIErrors } from "../../utils/parseAPIErrors"
 
 export async function newTripPageAction({request, params}: ActionFunctionArgs): Promise<ActionErrors | null | Response> {
     const formData = await request.formData()
@@ -39,7 +40,10 @@ async function newActivityAction(formData: FormData, tripId: string): Promise<Ac
         credentials: 'include'
     })
 
-    if (!res.ok) return { errors: [{ message: 'Something went wrong, please try again'}]}
+    if (!res.ok) {
+        return parseAPIErrors(res)
+    }
+    
     return redirect(`/trip/${tripId}`);
 }
 
@@ -67,9 +71,11 @@ async function deleteActivityAction(formData: FormData, tripId: string): Promise
     const activityId = formData.get("activityId")
     const res = await fetch(`/api/trip/${tripId}/deleteactivity/${activityId}`, {
         method: `DELETE`
-    })  
+    })
 
-    if (!res.ok) return { errors: [{ message: 'Could not delete activity'}]}
+    if (!res.ok) {
+        return parseAPIErrors(res)
+    }
 
     return redirect(`/trip/${tripId}`);
 }
@@ -85,6 +91,9 @@ async function editActivityAction(formData: FormData, tripId: string): Promise<A
         credentials: 'include',
     })
 
-    if (!res.ok) return { errors: [{ message: 'Could not edit activity'}]}
+    if (!res.ok) {
+        return parseAPIErrors(res)
+    }
+    
     return redirect(`/trip/${tripId}`)
 }

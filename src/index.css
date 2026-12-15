@@ -99,6 +99,7 @@ h1, h2, h3, h4, h5, h6 {
     --gray-950: #0A0A0A;
 
     /* other colours */
+    --error: red;
     --pas-purple: #dccce9;
     --pas-pink: #ffcbe0;
     --pas-green: #c9e4c0;
@@ -134,4 +135,8 @@ h1 {
 a {
   text-decoration: none;
   color: var(--blue-950)
+}
+
+.error {
+  color: var(--error)
 }
