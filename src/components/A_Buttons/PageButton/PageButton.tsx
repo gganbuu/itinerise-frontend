@@ -10,9 +10,10 @@ interface PageButtonProps extends Omit<ComponentProps<"button">, "type"> {
 const PageButton = ({name, 
                      type = "button",
                      intent,
+                     className,
                     ...rest}: PageButtonProps) => {
   return (
-    <button className={styles.pageButton} 
+    <button className={`${styles.pageButton} ${className ?? ''}`} 
             type={type}
             name={intent ? "intent" : undefined} 
             value={intent}
