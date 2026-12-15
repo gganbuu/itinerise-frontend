@@ -1,0 +1,82 @@
+import styles from './SignInPage.module.css'
+import NavBar from '../../components/NavBar/NavBar'
+import { Logo } from '../../components/Logo/Logo'
+import GmailIcon from '../../assets/Gmail.svg'
+import InstagramIcon from '../../assets/Instagram.svg'
+
+import { Calendar } from 'lucide-react'
+import { UsersCollaboration } from 'lucide-react'
+import { HandCoins } from 'lucide-react'
+
+import { Link } from 'react-router'
+import FooterBar from '../../components/FooterBar/FooterBar'
+import TextInput from '../../components/A_Inputs/TextInput/TextInput'
+import PasswordInput from '../../components/A_Inputs/PasswordInput/PasswordInput'
+import PageButton from '../../components/A_Buttons/PageButton/PageButton'
+
+const SignInPage = () => {
+  return (
+    <div className={styles.signInContainer}>
+      <NavBar>
+          <Link className={styles.logoLink} to="/"><Logo/></Link>
+      </NavBar>
+      <main className={styles.signInMain}>
+        <div className={styles.signInAside}>
+          <div className={styles.descriptionContainer}>
+            <h1>Itinerise</h1>
+            <p>
+              A holiday planner for budget and group travellers who are also sick of using Google sheets
+              and Trip.com to plan their dream itinerary
+            </p>
+            <br />
+            <div>
+              <Calendar/>
+              <p> Export to iCal </p>
+            </div>
+            <div>
+              <UsersCollaboration/>
+              <p> Real-Time Collaboration</p>
+            </div>
+
+            <div>
+              <HandCoins/>
+              <p> Budget Planning and Estimation</p>
+            </div>
+          </div>
+        </div> 
+
+        <div className={styles.signInAside}>
+          <div className={styles.signInForm}>
+            <h2>Sign In</h2>
+            <label htmlFor="email">Email
+              <TextInput id='email' name='email' placeholder='Email'/>
+            </label>
+            <label htmlFor="username">Password
+              <PasswordInput id='password' name='Password' placeholder='Password'/>
+            </label>
+              <PageButton name="Sign in" className={styles.signInButton}/>
+
+              <p className={styles.subtitle}>
+                Don't have an account?
+                <Link to="/signup">Sign Up</Link>
+              </p>
+            
+            <div className={styles.orContinueWithBox}>
+              <hr/>
+              <p>or continue with</p>
+              <hr/>
+            </div>
+
+            <div className={styles.SSOContainer}>
+              <img src={GmailIcon} className={styles.gmailButton}/>
+              <img src={InstagramIcon} className={styles.gmailButton}/>
+            </div>
+          </div>
+        </div>
+      </main>
+      <FooterBar/>
+    </div>
+  )
+}
+
+export default SignInPage
