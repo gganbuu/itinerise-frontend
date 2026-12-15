@@ -58,7 +58,7 @@ const SignInPage = () => {
 
               <p className={styles.subtitle}>
                 Don't have an account?
-                <Link to="/signup">Sign Up</Link>
+                <Link to="/signup">Sign In</Link>
               </p>
             
             <div className={styles.orContinueWithBox}>
